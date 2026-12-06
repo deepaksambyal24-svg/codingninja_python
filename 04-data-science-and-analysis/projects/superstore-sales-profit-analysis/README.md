@@ -1,162 +1,250 @@
-\# Superstore Sales and Profit Analysis
+# Superstore Sales and Profit Analysis
 
+An exploratory analysis of Superstore order data to understand where sales are coming from, which products and regions are making or losing money, and how discounts and shipping relate to profit.
 
+**Author:** Deepak Sambyal  
+**Email:** deepaksambyal24@gmail.com  
+**IDE:** PyCharm
 
-\## 1. Project Overview
+---
 
-This project performs Exploratory Data Analysis (EDA) on the Superstore dataset to understand sales performance, profitability, customer purchasing behaviour, shipping performance and discount impact.
+## 1. Project overview
 
+The aim of this project was to take the raw Superstore data, prepare it for analysis, and use charts to answer practical business questions. I looked at product performance, customer segments, shipping, state-wise results, discounts, and changes in sales over time.
 
+The analysis was completed in Python using the Superstore dataset. The cleaned working data contains 9,997 records.
 
-\## 2. Technologies Used
+## 2. Tools and libraries
 
-\- Python
+- **Python** – main programming language
+- **Pandas** – reading, cleaning, grouping and analysing data
+- **NumPy** – numerical calculations and conditional operations
+- **Matplotlib** – charts and visual presentation
+- **Seaborn** – statistical charts and heatmaps
+- **Plotly** – interactive state-level map
+- **SciPy** – statistical calculations
+- **PyCharm** – development environment (IDE)
 
-\- Pandas
+## 3. Data preparation
 
-\- NumPy
+Before analysing the data, I worked through the following steps:
 
-\- Matplotlib
+1. Loaded the CSV file and checked its columns, data types and overall structure.
+2. Checked for duplicate records and removed duplicate rows.
+3. Reviewed missing values and handled selected missing entries.
+4. Standardised date columns and checked that shipping dates did not fall before order dates.
+5. Cleaned state names and converted them to state abbreviations for easier comparison and mapping.
+6. Reviewed numeric columns and their data types.
+7. Created additional fields to support the analysis.
 
-\- Seaborn
+Some of the new fields included:
 
-\- Plotly
+- **Days to Ship** – number of days between the order date and ship date.
+- **Shipping Urgency** – a grouping based on the number of days to ship.
+- **Original Price** – estimated price before the recorded discount.
+- **Discount Price / Total Discount** – calculated discount-related values.
+- **Days Since Last Order** – time between orders for the same customer.
+- **Customer-level totals** – customer sales, quantity and discount summaries.
 
-\- SciPy
+The date corrections and shipping urgency groups are based on the rules used in this project. They should be treated as working assumptions rather than verified business rules.
 
+## 4. Main analysis and findings
 
+### 4.1 Sales and profit over the years
 
-\## 3. Project Objectives
+Sales increased strongly after 2015. Annual sales were approximately:
 
-\- Clean and preprocess the dataset.
+| Year | Total sales |
+|---|---:|
+| 2014 | $2.47 million |
+| 2015 | $2.38 million |
+| 2016 | $3.05 million |
+| 2017 | $3.59 million |
 
-\- Perform feature engineering.
+Profit also improved from about $223,000 in 2014 to about $470,000 in 2016. It then eased to approximately $445,000 in 2017, even though sales continued to rise.
 
-\- Analyze sales and profit across product categories.
+**What this tells me:** Higher sales do not always mean higher profit. The business should look at the reasons profit softened in 2017, including discounts, product mix and regional performance.
 
-\- Understand customer segment performance.
+### 4.2 Product performance
 
-\- Evaluate shipping modes and delivery performance.
+The Canon imageCLASS 2200 Advanced Copier was the strongest product in the profitable-products chart, with profit of roughly $104,000. The Hewlett Packard LaserJet 3310 Copier was next, at around $44,000.
 
-\- Analyze state-wise sales and profitability.
+The largest losses in the loss-making-products chart came from the Cubify CubeX 3D Printer Double Head Print and the Chromcraft Bull-Nose Wood Oval Conference Tables & Bases. Several printers and binding products also appeared among the loss-making products.
 
-\- Investigate the relationship between discounts and profit.
+**What this tells me:** A small number of products contribute a large amount of profit, while some products repeatedly appear among the biggest losses. These loss-making products deserve a closer review of selling price, cost, discount and demand before any decision is made to change or discontinue them.
 
-\- Analyze monthly and yearly sales trends.
+### 4.3 Profit by category and customer segment
 
+Technology generated the highest profit in each customer segment shown:
 
+- Consumer: about $342,860
+- Corporate: about $227,239
+- Home Office: about $141,533
 
-\## 4. Feature Engineering
+Office Supplies also performed well, with profit of about $281,887 from Consumer customers. Furniture had much lower profit in comparison, particularly in the Home Office segment (about $25,818).
 
-Created additional columns:
+**What this tells me:** Technology is the strongest category in this comparison. Furniture may need a closer look at product costs, pricing and discounts, especially for Home Office customers.
 
-\- Original Price
+### 4.4 Discounts and profit
 
-\- Total Sales
+The discount-versus-profit chart shows that high discounts are often associated with lower profit. At discount levels of 60% to 80%, the plotted orders are mostly below zero profit. At lower discount levels, results are mixed, and some orders earn much higher profit.
 
-\- Total Profit
+**What this tells me:** Large discounts should be reviewed carefully. The business could check whether discounts above 40% are helping sales enough to justify the reduction in profit. This chart shows an association; it does not by itself prove that the discount caused a loss.
 
-\- Discount Price
+### 4.5 Shipping urgency and shipping mode
 
-\- Total Discount
+The shipping urgency chart shows:
 
-\- Shipping Urgency
+- Standard: 67.7% of orders
+- Urgent: 27.1%
+- Immediate: 5.2%
 
-\- Days Since Last Order
+In the regional shipping-mode chart, Standard Class has the highest total profit across all four regions. The West and East contribute the largest Standard Class profits. Same Day shipping shows a small loss in the South, while it is profitable in the other regions shown.
 
+**What this tells me:** Standard Class is an important contributor to profit. The South's Same Day result is worth checking at order level to understand whether shipping cost or the products being shipped are affecting the result.
 
+### 4.6 State-wise sales and profit
 
-Also created customer-level aggregated features.
+California and New York lead the state-wise sales chart. Texas is also among the higher-sales states, but its total profit is strongly negative in the profitability chart.
 
+The largest positive state profits are shown for California and New York. Texas, Pennsylvania, Ohio and Illinois are among the largest loss-making states in the chart.
 
+**What this tells me:** High sales do not guarantee good profit. Texas is a clear example: it has substantial sales but a large overall loss. The business should investigate product mix, discounts and order-level costs in the loss-making states.
 
-\## 5. Exploratory Data Analysis
+The map provides a useful view of sales by state. The bar chart is more useful for comparing exact profit differences, including negative values.
 
-The project includes:
+### 4.7 Sales and profit relationship
 
-\- Sales vs. Profit analysis
+The scatter plots show a general upward relationship: orders with higher sales often have higher profit. However, there is a wide spread of results, and some high-sales orders still make a loss.
 
-\- Joint distribution plots
+**What this tells me:** Sales value alone is not enough to judge an order. Profit should be checked alongside sales, discount and product details.
 
-\- Category and customer segment analysis
+### 4.8 Monthly order pattern
 
-\- Heatmaps
+November and December have the highest order counts in the monthly chart, followed by September. January and February have the lowest counts.
 
-\- Shipping mode analysis
+**What this tells me:** Order activity is stronger towards the end of the year. This pattern can help with planning stock and staffing, although the chart combines the available years and does not explain why the seasonal pattern occurs.
 
-\- State-wise profitability
+### 4.9 Shipping days and profit distribution
 
-\- Discount and pricing analysis
+The violin chart compares profit distributions across the number of days taken to ship. Most observations are concentrated close to zero, while a smaller number of orders have very large positive or negative profit values. The spread differs by shipping duration.
 
-\- Temporal analysis
+**What this tells me:** Profit varies considerably within each shipping duration. The chart does not show that taking longer to ship causes higher or lower profit; product and order differences may also explain the variation.
 
+### 4.10 State encoding and correlation
 
+The analysis included a correlation value of approximately -0.017 between an encoded state column and total profit. This value should not be interpreted as evidence that state has no relationship with profit. State names are categories, and assigning numbers to them creates an arbitrary order. A correlation calculated from those codes is not a meaningful measure of the relationship.
 
-\## 6. Project Structure
+For state comparisons, the state-wise sales and profitability charts are more appropriate.
 
-```text
+## 5. Overall business takeaways
 
-superstore-sales-profit-analysis/
+1. Sales grew considerably from 2015 to 2017, but profit did not rise at the same pace in the final year.
+2. Technology is the strongest category in the category-and-segment comparison.
+3. A small group of products generates high profit, while some products create substantial losses.
+4. High discount levels are frequently seen alongside negative profit and should be reviewed.
+5. Standard Class accounts for the largest share of shipping urgency groups and contributes the highest shipping-mode profit across regions.
+6. California and New York perform strongly, while Texas needs attention because of its high sales and large negative profit.
+7. November, December and September are the busiest months in the monthly order chart.
 
-├── prob.py
+These findings point to areas worth investigating. They are not, on their own, proof of the reasons behind a profit or loss.
 
-├── inspect\_column.py
+## 6. Charts and screenshots
 
-├── remove\_outliers.py
+The README is set up to display the project charts below. Save the chart screenshots in an **images** folder inside this project, using the filenames shown here. The images will appear on GitHub once those files have been added and pushed.
 
-├── broader\_remove\_outlier.py
+| Screenshot file | Chart |
+|---|---|
+| `yearly_sales_profit.png` | Yearly Sales and Profit Trends |
+| `top_profitable_products.png` | Top 10 Most Profitable Products |
+| `top_loss_making_products.png` | Top 10 Loss-Making Products |
+| `category_segment_profit.png` | Total Profit by Category and Customer Segment |
+| `discount_profit.png` | Impact of Discounts on Profitability |
+| `shipping_urgency.png` | Distribution of Orders by Shipping Urgency |
+| `shipping_mode_region.png` | Shipping Mode Profitability Across Regions |
+| `state_sales.png` | Total Sales by US State |
+| `state_profit.png` | State-wise Profitability |
+| `sales_profit_scatter.png` | Sales vs Profit with Regression Line |
+| `sales_profit_distribution.png` | Sales and Profit Distribution |
+| `monthly_orders.png` | Monthly Order Frequency |
+| `profit_by_shipping_days.png` | Distribution of Total Profit by Days to Ship |
+| `state_sales_map.png` | Total Sales by US State – Map |
+| `original_discounted_price.png` | Original Price vs Discounted Price by Category |
 
-├── dictionary\_problem.py
+### Selected charts
 
-├── state\_abbr\_dict.py
+#### Yearly sales and profit
+![Yearly Sales and Profit Trends](images/yearly_sales_profit.png)
 
-├── show\_problem\_function.py
+#### Top profitable products
+![Top 10 Most Profitable Products](images/top_profitable_products.png)
 
-├── superstore\_data.csv
+#### Top loss-making products
+![Top 10 Loss-Making Products](images/top_loss_making_products.png)
 
-├── requirements.txt
+#### Profit by category and customer segment
+![Total Profit by Category and Customer Segment](images/category_segment_profit.png)
 
-└── README.md
+#### Impact of discounts on profit
+![Impact of Discounts on Profitability](images/discount_profit.png)
 
-```
+#### Shipping urgency
+![Distribution of Orders by Shipping Urgency](images/shipping_urgency.png)
 
+#### Shipping mode profitability across regions
+![Shipping Mode Profitability Across Regions](images/shipping_mode_region.png)
 
+#### State-wise sales
+![Total Sales by US State](images/state_sales.png)
 
-\## 7. How to Run
+#### State-wise profitability
+![State-wise Profitability](images/state_profit.png)
 
+#### Sales and profit relationship
+![Sales vs Profit with Regression Line](images/sales_profit_scatter.png)
 
+#### Monthly order frequency
+![Monthly Order Frequency](images/monthly_orders.png)
 
-Install the required libraries:
+#### Profit by shipping days
+![Distribution of Total Profit by Days to Ship](images/profit_by_shipping_days.png)
 
+#### Sales by state map
+![Total Sales by US State Map](images/state_sales_map.png)
 
+#### Original price and discounted price
+![Original Price vs Discounted Price by Category](images/original_discounted_price.png)
 
-```bash
+## 7. Project files
 
-pip install -r requirements.txt
+- `prob.py` – main analysis script
+- `inspect_column.py` – helper for inspecting selected columns
+- `remove_outliers.py` and `broader_remove_outlier.py` – outlier review functions
+- `dictionary_problem.py` – dictionary-related practice and logic
+- `show_problem_function.py` – helper function
+- `state_abbr_dict.py` – state abbreviation mapping
+- `superstore_data.csv` – dataset used in the project
+- `requirements.txt` – Python package list
 
-```
+## 8. How to run the project
 
+1. Clone or download this repository.
+2. Open the project folder in PyCharm.
+3. Create and activate a Python virtual environment.
+4. Install the required packages:
 
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-Run the main Python file:
+5. Run the main analysis file:
 
+   ```bash
+   python prob.py
+   ```
 
+## 9. Author
 
-```bash
-
-python prob.py
-
-```
-
-
-
-\## 8. Key Findings
-
-Insights and conclusions from the analysis will be documented here as the project is finalized.
-
-
-
-\## 9. Author
-
-Deepak Sambyal
-
+**Deepak Sambyal**  
+Email: deepaksambyal24@gmail.com  
+IDE: PyCharm
