@@ -1,21 +1,32 @@
-# IDEs
-.idea/
-.vscode/
+@"
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
 
 # Virtual environments
 .venv/
 venv/
+env/
 
-# Python cache
-__pycache__/
-*.py[cod]
+# IDE settings
+.idea/
+.vscode/
 
 # Jupyter
 .ipynb_checkpoints/
 
+# Testing and logs
+.pytest_cache/
+*.log
+
 # Generated project outputs
 04-data-science-and-analysis/projects/*/outputs/
+
+# Java compiled files
+*.class
 
 # OS files
 .DS_Store
 Thumbs.db
+"@ | Set-Content .\.gitignore

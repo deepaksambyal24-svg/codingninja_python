@@ -1,0 +1,178 @@
+[
+  {
+    "id": "site-01",
+    "name": "Customer Web Portal",
+    "url": "http://127.0.0.1:3000/api/demo-target/customer-portal",
+    "concerned_team": "Frontend Platform Team",
+    "team_contact": "@frontend-oncall",
+    "expected_status": 200,
+    "expected_keyword": "",
+    "timeout_seconds": 8,
+    "enabled": true
+  },
+  {
+    "id": "site-02",
+    "name": "Checkout & Payments",
+    "url": "http://127.0.0.1:3000/api/demo-target/checkout-payments",
+    "concerned_team": "Payments Engineering",
+    "team_contact": "@payments-lead",
+    "expected_status": 200,
+    "expected_keyword": "",
+    "timeout_seconds": 8,
+    "enabled": true
+  },
+  {
+    "id": "site-03",
+    "name": "Internal Admin Console",
+    "url": "http://127.0.0.1:3000/api/demo-target/admin-console",
+    "concerned_team": "Core Operations",
+    "team_contact": "@ops-duty",
+    "expected_status": 200,
+    "expected_keyword": "",
+    "timeout_seconds": 8,
+    "enabled": true
+  },
+  {
+    "id": "site-04",
+    "name": "Inventory REST API",
+    "url": "http://127.0.0.1:3000/api/demo-target/inventory-api",
+    "concerned_team": "Backend API Squad",
+    "team_contact": "@api-oncall",
+    "expected_status": 200,
+    "expected_keyword": "",
+    "timeout_seconds": 8,
+    "enabled": true
+  },
+  {
+    "id": "site-05",
+    "name": "Partner & Vendor Hub",
+    "url": "http://127.0.0.1:3000/api/demo-target/partner-hub",
+    "concerned_team": "Partner Integrations",
+    "team_contact": "@partner-eng",
+    "expected_status": 200,
+    "expected_keyword": "",
+    "timeout_seconds": 8,
+    "enabled": true
+  },
+  {
+    "id": "site-06",
+    "name": "Identity & SSO Gateway",
+    "url": "http://127.0.0.1:3000/api/demo-target/sso-gateway",
+    "concerned_team": "Security & Auth Team",
+    "team_contact": "@secops-lead",
+    "expected_status": 200,
+    "expected_keyword": "",
+    "timeout_seconds": 8,
+    "enabled": true
+  },
+  {
+    "id": "site-07",
+    "name": "Billing & Invoices Portal",
+    "url": "http://127.0.0.1:3000/api/demo-target/billing-invoices",
+    "concerned_team": "FinOps Engineering",
+    "team_contact": "@billing-eng",
+    "expected_status": 200,
+    "expected_keyword": "",
+    "timeout_seconds": 8,
+    "enabled": true
+  },
+  {
+    "id": "site-08",
+    "name": "Customer Helpdesk",
+    "url": "http://127.0.0.1:3000/api/demo-target/helpdesk",
+    "concerned_team": "Support Systems Team",
+    "team_contact": "@support-tech",
+    "expected_status": 200,
+    "expected_keyword": "",
+    "timeout_seconds": 8,
+    "enabled": true
+  },
+  {
+    "id": "site-09",
+    "name": "Corporate Marketing Site",
+    "url": "https://example.com",
+    "concerned_team": "Web Growth Team",
+    "team_contact": "@web-ops",
+    "expected_status": 200,
+    "expected_keyword": "",
+    "timeout_seconds": 8,
+    "enabled": true
+  },
+  {
+    "id": "site-10",
+    "name": "Developer API Reference",
+    "url": "https://api.github.com",
+    "concerned_team": "Developer Relations",
+    "team_contact": "@devrel-eng",
+    "expected_status": 200,
+    "expected_keyword": "",
+    "timeout_seconds": 8,
+    "enabled": true
+  },
+  {
+    "id": "site-11",
+    "name": "Search & Directory Edge",
+    "url": "https://www.google.com",
+    "concerned_team": "Infrastructure & Edge",
+    "team_contact": "@infra-sre",
+    "expected_status": 200,
+    "expected_keyword": "",
+    "timeout_seconds": 8,
+    "enabled": true
+  },
+  {
+    "id": "site-12",
+    "name": "Monitoring Health Endpoint",
+    "url": "http://127.0.0.1:3000/api/health",
+    "concerned_team": "Site Reliability (SRE)",
+    "team_contact": "@sre-primary",
+    "expected_status": 200,
+    "expected_keyword": "",
+    "timeout_seconds": 8,
+    "enabled": true
+  },
+  {
+    "id": "site-mwgmh483",
+    "name": "I4C WEBSITE",
+    "url": "https://  Website\thttps://i4c.mha.gov.in/",
+    "concerned_team": "Platform Engineering",
+    "team_contact": "9402818665",
+    "expected_status": 200,
+    "expected_keyword": "",
+    "timeout_seconds": 8,
+    "enabled": true
+  },
+  {
+    "id": "site-mwgmhxw6",
+    "name": "NCRP",
+    "url": "https:// cybercrime.gov.in/",
+    "concerned_team": "Platform Engineering",
+    "team_contact": "9402818665",
+    "expected_status": 200,
+    "expected_keyword": "",
+    "timeout_seconds": 8,
+    "enabled": true
+  },
+  {
+    "id": "site-mwgmj2kj",
+    "name": "SUSPECT REGISTRY",
+    "url": "https://cybercrime.gov.in/webform/suspect_search_websites.aspx",
+    "concerned_team": "Platform Engineering",
+    "team_contact": "@oncall",
+    "expected_status": 200,
+    "expected_keyword": "",
+    "timeout_seconds": 8,
+    "enabled": true
+  },
+  {
+    "id": "site-mwgmjm12",
+    "name": "CYTRAIN",
+    "url": "https://cytrain.ncrb.gov.in/",
+    "concerned_team": "Platform Engineering",
+    "team_contact": "@oncall",
+    "expected_status": 200,
+    "expected_keyword": "",
+    "timeout_seconds": 8,
+    "enabled": true
+  }
+]
